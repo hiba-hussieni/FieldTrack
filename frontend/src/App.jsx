@@ -12,7 +12,9 @@ import { getProjects, getTasks, getClients } from './api'
 
 import './App.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
+const API_URL = import.meta.env.DEV
+  ? 'http://127.0.0.1:8000/api'
+  : 'https://fieldtrack-backend-jcg7.onrender.com/api'
 
 const pageTitles = {
   dashboard: 'Overview',
@@ -100,6 +102,13 @@ function App() {
       if (err.message.includes('session has expired')) {
         handleLogout()
         setError('Please sign in again.')
+      } else if (
+        err.name === 'TimeoutError' ||
+        err.name === 'AbortError'
+      ) {
+        setDataError(
+          'The server is taking too long to respond. Please try again.'
+        )
       } else {
         setDataError(err.message)
       }
@@ -138,12 +147,15 @@ function App() {
       const response = await fetch(`${API_URL}/login/`, {
         method: 'POST',
 
+        signal: AbortSignal.timeout(90000),
+
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
 
         body: JSON.stringify({
-          username,
+          username: username.trim(),
           password,
         }),
       })
@@ -159,7 +171,7 @@ function App() {
         }
 
         throw new Error(
-          'Login failed. Please try again.'
+          `Login failed (${response.status}). Please try again.`
         )
       }
 
@@ -176,11 +188,20 @@ function App() {
       setPassword('')
       setShowPassword(false)
     } catch (err) {
-      setError(
-        err instanceof TypeError
-          ? 'Unable to connect to the server.'
-          : err.message
-      )
+      if (
+        err.name === 'TimeoutError' ||
+        err.name === 'AbortError'
+      ) {
+        setError(
+          'The server is taking longer than expected. Please try again.'
+        )
+      } else if (err instanceof TypeError) {
+        setError(
+          'Unable to connect to the server. Please try again.'
+        )
+      } else {
+        setError(err.message)
+      }
     } finally {
       setLoading(false)
     }
@@ -413,6 +434,7 @@ function App() {
                   setUsername(e.target.value)
                 }
                 autoComplete="username"
+                disabled={loading}
                 required
               />
             </div>
@@ -432,6 +454,7 @@ function App() {
                     setPassword(e.target.value)
                   }
                   autoComplete="current-password"
+                  disabled={loading}
                   required
                 />
 
@@ -461,7 +484,7 @@ function App() {
               className="login-button"
               disabled={loading}
             >
-              {loading ? 'Signing in...' : 'Sign in â†’'}
+              {loading ? 'Signing in...' : 'Sign in →'}
             </button>
           </form>
 
@@ -471,7 +494,7 @@ function App() {
         </div>
 
         <footer className="form-footer">
-          Â© 2026 FieldTrack. All rights reserved.
+          © 2026 FieldTrack. All rights reserved.
         </footer>
       </section>
     </main>
@@ -479,4 +502,3 @@ function App() {
 }
 
 export default App
-
