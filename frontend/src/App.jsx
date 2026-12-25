@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useEffect, useCallback } from 'react'
 import { RefreshCw, CircleUserRound } from 'lucide-react'
 
@@ -12,7 +12,7 @@ import { getProjects, getTasks, getClients } from './api'
 
 import './App.css'
 
-const API_URL = 'http://127.0.0.1:8000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
 
 const pageTitles = {
   dashboard: 'Overview',
@@ -461,7 +461,7 @@ function App() {
               className="login-button"
               disabled={loading}
             >
-              {loading ? 'Signing in...' : 'Sign in →'}
+              {loading ? 'Signing in...' : 'Sign in â†’'}
             </button>
           </form>
 
@@ -471,7 +471,7 @@ function App() {
         </div>
 
         <footer className="form-footer">
-          © 2026 FieldTrack. All rights reserved.
+          Â© 2026 FieldTrack. All rights reserved.
         </footer>
       </section>
     </main>
@@ -479,3 +479,4 @@ function App() {
 }
 
 export default App
+
