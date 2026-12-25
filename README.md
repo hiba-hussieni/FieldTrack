@@ -158,3 +158,34 @@ Sample project and client information is intended for demonstration purposes.
 Computer and Communication Engineer | Full-Stack Web Developer
 
 Portfolio: https://hiba-hussieni-portfolio.vercel.app/
+
+## Application Screenshots
+
+### Login & Authentication
+
+![FieldTrack Login](screenshots/login.png)
+
+### Operations Dashboard
+
+Monitor active projects, task completion rates, and overall operational progress.
+
+![FieldTrack Dashboard](screenshots/dashboard.png)
+
+### Project Management
+
+Create, organize, and monitor projects with status tracking and progress indicators.
+
+![FieldTrack Projects](screenshots/projects.png)
+
+### Task Management
+
+Manage tasks through a Kanban-style board with priority levels, deadlines, and status updates.
+
+![FieldTrack Tasks](screenshots/tasks.png)
+
+### Client Management
+
+Manage client information and monitor associated projects.
+
+![FieldTrack Clients](screenshots/clients.png)
+
